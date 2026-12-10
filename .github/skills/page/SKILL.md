@@ -1,25 +1,11 @@
 ---
 name: page-skill
-description: ページを作成する際のスキルです
+description: ページや記事の追加に使用します。
 ---
 
-# page skill
+# ページ
 
-ページを作成するスキルです。
+記事は `src/content/blog/` にMarkdownまたはMDXで追加します。トップページと記事の共通レイアウトは `src/site/Blog.tsx` にあります。
 
-## 作成場所
-
-`src/pages`
-
-## スタイルの格納場所
-
-`src/styles`
-
-## スタイルについて
-
-- `vanilla-extract`で実装してください
-
-## 関連リンク
-
-- [component](../components/SKILL.md)
-- [style](../style/SKILL.md)
+- [コンポーネント](../components/SKILL.md)
+- [スタイル](../style/SKILL.md)
