@@ -1,62 +1,29 @@
-# Astro Starter Kit: Blog
+# TERUSI Blog
+
+Vueの単一ファイルコンポーネントを使い、Ox ContentとViteで静的生成するブログです。トップページと記事のOGP画像は、VueのテンプレートをPlaywrightのChromiumで撮影して1200 × 630のPNGに生成します。
+
+## ローカル開発
+
+Node.js 24.22以降の24系、または26.12以降とpnpmを使用します。
 
 ```sh
-pnpm create astro@latest -- --template blog
+pnpm install
+pnpm exec playwright install chromium
+pnpm dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+開発サーバーは `http://localhost:4321` で起動します。記事は `src/content/blog/` にMarkdownまたはMDXで置き、frontmatterに `title`、`description`、`pubDate` を指定します。 `updatedDate` と `heroImage` は任意です。
 
-Features:
+## ビルド
 
-- ✅ Minimal styling (make it your own!)
-- ✅ 100/100 Lighthouse performance
-- ✅ SEO-friendly with canonical URLs and OpenGraph data
-- ✅ Sitemap support
-- ✅ RSS Feed support
-- ✅ Markdown & MDX support
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-├── public/
-├── src/
-│   ├── components/
-│   ├── content/
-│   ├── layouts/
-│   └── pages/
-├── astro.config.mjs
-├── README.md
-├── package.json
-└── tsconfig.json
+```sh
+pnpm type-check
+pnpm build
+pnpm preview
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+型チェックには Vize を使います。公開ディレクトリは `dist/` です。記事は `/blog/<slug>/`、OGP画像は `/og/<slug>.png`、RSSは `/rss.xml` に出力します。公開先のURLを変更する場合は、ビルド時に `SITE_URL` を指定してください。
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Cloudflare Pages のビルドコマンドは `npm run build`、出力ディレクトリは `dist` です。ビルドは Playwright の Chromium ヘッドレスシェルを用意してから静的生成を実行します。Pages が使う Node.js のバージョンは `.node-version` で指定しています。
 
-The `src/content/` directory contains "collections" of related Markdown and MDX documents. Use `getCollection()` to retrieve posts from `src/content/blog/`, and type-check your frontmatter using an optional schema. See [Astro's Content Collections docs](https://docs.astro.build/en/guides/content-collections/) to learn more.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
-
-## Credit
-
-This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).
+ブログの元のテーマは [Bear Blog](https://github.com/HermanMartinus/bearblog/) をベースにしています。

@@ -1,28 +1,10 @@
 ---
 name: component-skill
-description: 「コンポーネント」「component」というワードが出てきた時にここを参照します。
+description: コンポーネントの実装や修正に使用します。
 ---
 
-# Components skill
+# コンポーネント
 
-これはコンポーネントの実装・修正を行うものです。
+コンポーネントは `src/site/` にTSXで実装します。Ox ContentのJSXランタイムを使い、スタイルは `src/site.css` に定義します。
 
-## 場所
-
-`src/components`
-
-## 新規作成
-
-- `src/components`に新しいコンポーネント名のフォルダをキャメルケースで作成してください。(e.g. `src/components/box`)
-- 中に`コンポーネント名.astro`と`コンポーネント名.css.ts`を作成してください
-- コンポーネントのスタイルを反映させる時は以下のようにしてください
-  ```astro
-  ---
-  import * as styles from './box.css'
-  ---
-  <div class={styles.box}>サンプル</div>
-  ```
-
-## 関連
-
-- [スタイルについて](../style/SKILL.md)
+[スタイルについて](../style/SKILL.md)

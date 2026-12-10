@@ -1,16 +1,7 @@
 {
-	"main": "@astrojs/cloudflare/entrypoints/server",
-	"name": "blog-from-2026",
+  "name": "blog-from-2026",
   "compatibility_date": "2026-02-07",
-  "compatibility_flags": [
-    "nodejs_compat",
-    "global_fetch_strictly_public"
-  ],
-	"assets": {
-		"binding": "ASSETS",
-		"directory": "./dist"
-	},
-	"observability": {
-    "enabled": true
+  "assets": {
+    "directory": "./dist"
   }
 }
