@@ -24,6 +24,6 @@ pnpm preview
 
 型チェックには Vize を使います。公開ディレクトリは `dist/` です。記事は `/blog/<slug>/`、OGP画像は `/og/<slug>.png`、RSSは `/rss.xml` に出力します。公開先のURLを変更する場合は、ビルド時に `SITE_URL` を指定してください。
 
-Cloudflare Pagesでビルドする場合は、ビルド前に `pnpm exec playwright install chromium` を実行します。Linux環境にChromiumのシステム依存ライブラリが必要な場合は `pnpm exec playwright install --with-deps chromium` でインストールできます。
+Cloudflare Pages のビルドコマンドは `npm run build`、出力ディレクトリは `dist` です。ビルドは Playwright の Chromium ヘッドレスシェルを用意してから静的生成を実行します。Pages が使う Node.js のバージョンは `.node-version` で指定しています。
 
 ブログの元のテーマは [Bear Blog](https://github.com/HermanMartinus/bearblog/) をベースにしています。
