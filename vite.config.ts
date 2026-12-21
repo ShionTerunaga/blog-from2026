@@ -13,12 +13,12 @@ export default defineConfig(({ command }) => ({
   build: {
     outDir,
     rolldownOptions: {
-      input: "src/site.css",
+      input: "src/site.ts",
       output: { assetFileNames: "[name][extname]" },
     },
   },
   plugins: [
-    vue(),
+    vue({ features: { componentIdGenerator: "filepath" } }),
     createOxContentCustomHostPlugin({
       host: "/src/site/host.ts",
       oxContent: {

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { postDate } from "./posts";
+import { postDate } from "./post-utils";
 
 const props = defineProps<{ value: string }>();
 const date = computed(() => postDate(props.value));

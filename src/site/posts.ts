@@ -1,3 +1,4 @@
+import { postDate } from "./post-utils";
 import { parseFrontmatter } from "@ox-content/napi";
 import { glob, readFile } from "node:fs/promises";
 import { ValidationError } from "ts-utility-kit/error";
@@ -35,10 +36,6 @@ export type PostCard = {
   frontmatter: PostFrontmatter;
 };
 
-export function postDate(value: string) {
-  return new Date(/[T:]|UTC|GMT/.test(value) ? value : `${value} UTC`);
-}
-
 export async function readPosts() {
   const files = await Array.fromAsync(glob("blog/**/*.{md,mdx,markdown}", { cwd: contentDir }));
   const posts = await Promise.all(files.map(async (file) => {
@@ -60,9 +57,4 @@ export async function readPosts() {
     return { filename, path: `/blog/${slug}/`, data: result.output };
   }));
   return posts.sort((a, b) => postDate(b.data.pubDate).valueOf() - postDate(a.data.pubDate).valueOf());
-}
-
-export function ogPath(path: string) {
-  const slug = path.slice("/blog/".length).replace(/\/$/, "");
-  return `/og/${slug || "index"}.png`;
 }

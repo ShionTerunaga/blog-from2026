@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
+import ArticleContent from "./ArticleContent.vue";
 import FormattedDate from "./FormattedDate.vue";
 import Header from "./Header.vue";
 import Home from "./Home.vue";
-import { ogPath, type PostCard, type PostFrontmatter } from "./posts";
+import { ogPath } from "./post-utils";
+import type { PostCard, PostFrontmatter } from "./posts";
 
 const props = defineProps<{
   path: string;
@@ -12,7 +14,7 @@ const props = defineProps<{
   post?: PostFrontmatter;
   posts: PostCard[];
   content: string;
-  stylesheet: string;
+  dev: boolean;
 }>();
 
 const title = computed(() => props.post?.title ?? SITE_TITLE);
@@ -27,7 +29,8 @@ const image = computed(() => new URL(ogPath(props.path), props.siteUrl).href);
       <meta charset="utf-8" />
       <meta name="viewport" content="width=device-width,initial-scale=1" />
       <link rel="icon" href="/favicon.ico" />
-      <link rel="stylesheet" :href="stylesheet" />
+      <component v-if="dev" is="script" type="module" src="/src/site.ts" />
+      <link v-else rel="stylesheet" href="/site.css" />
       <link rel="sitemap" href="/sitemap-index.xml" />
       <link rel="alternate" type="application/rss+xml" :title="SITE_TITLE" href="/rss.xml" />
       <link rel="canonical" :href="canonical" />
@@ -61,7 +64,7 @@ const image = computed(() => new URL(ogPath(props.path), props.siteUrl).href);
             </div>
             <hr />
           </div>
-          <div v-html="content"></div>
+          <ArticleContent :content="content" />
         </article>
         <Home v-else :posts="posts" />
       </main>
@@ -70,11 +73,42 @@ const image = computed(() => new URL(ogPath(props.path), props.siteUrl).href);
 </template>
 
 <style scoped>
+main {
+  width: 720px;
+  max-width: calc(100% - 2em);
+  margin: auto;
+  padding: 3em 1em;
+}
+
+@media screen and (max-width: 720px) {
+  main {
+    padding: 1em;
+  }
+}
+
+.article-prose {
+  width: 720px;
+  max-width: calc(100% - 2em);
+  margin: 2rem auto;
+  padding: 1em;
+  color: inherit;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
 .article-title {
   margin-bottom: 1em;
   padding: 1em 0;
   text-align: center;
   line-height: 1;
+}
+
+.article-title h1 {
+  color: inherit;
+  padding-bottom: 0.25em;
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1.15;
 }
 
 .article-date {

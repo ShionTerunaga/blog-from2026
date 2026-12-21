@@ -5,9 +5,6 @@ import { createSSRApp } from "vue";
 import { renderToString } from "vue/server-renderer";
 import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
 import Blog from "./Blog.vue";
-import blogCss from "/src/site/Blog.vue?vue&type=style&index=0&inline&lang.css";
-import headerCss from "/src/site/Header.vue?vue&type=style&index=0&inline&lang.css";
-import homeCss from "/src/site/Home.vue?vue&type=style&index=0&inline&lang.css";
 import { readPosts, siteUrl } from "./posts";
 
 export default {
@@ -37,11 +34,10 @@ export default {
           post: post?.data,
           posts: cards,
           content,
-          stylesheet: mode === "serve" ? "/src/site.css" : "/site.css",
+          dev: mode === "serve",
         });
         const html = await renderToString(app);
-        const css = [blogCss, headerCss, homeCss].join("\n");
-        return { html: `<!doctype html>\n${html.replace("</head>", () => `<style>${css}</style></head>`)}` };
+        return { html: `<!doctype html>${html}` };
       },
     }));
   },

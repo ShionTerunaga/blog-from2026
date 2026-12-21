@@ -12,6 +12,7 @@
   "dependencies": {
     "@ox-content/napi": "3.12.1",
     "@ox-content/vite-plugin": "^3.12.1",
+    "lucide-static": "^1.94.0",
     "playwright": "^1.59.0",
     "ts-utility-kit": "^2.1.1",
     "valibot": "^1.6.0",

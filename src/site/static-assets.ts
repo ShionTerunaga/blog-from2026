@@ -5,7 +5,8 @@ import { isUndefined } from "ts-utility-kit/is";
 import vue from "@vitejs/plugin-vue";
 import { createServer, type Plugin, type ViteDevServer } from "vite";
 import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
-import { ogPath, postDate, readPosts, siteUrl } from "./posts";
+import { ogPath, postDate } from "./post-utils";
+import { readPosts, siteUrl } from "./posts";
 
 type Posts = Awaited<ReturnType<typeof readPosts>>;
 
