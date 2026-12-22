@@ -29,7 +29,15 @@ const image = computed(() => new URL(ogPath(props.path), props.siteUrl).href);
       <meta charset="utf-8" />
       <meta name="viewport" content="width=device-width,initial-scale=1" />
       <link rel="icon" href="/favicon.ico" />
-      <component v-if="dev" is="script" type="module" src="/src/site.ts" />
+      <template v-if="dev">
+        <link rel="stylesheet" href="/src/site.css" />
+        <link
+          v-for="name in ['Blog', 'Header', post ? 'ArticleContent' : 'Home']"
+          :key="name"
+          rel="stylesheet"
+          :href="`/src/site/${name}.vue?vue&type=style&index=0&scoped=true&lang.css`"
+        />
+      </template>
       <link v-else rel="stylesheet" href="/site.css" />
       <link rel="sitemap" href="/sitemap-index.xml" />
       <link rel="alternate" type="application/rss+xml" :title="SITE_TITLE" href="/rss.xml" />

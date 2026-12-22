@@ -14,6 +14,7 @@ export default defineConfig(({ command }) => ({
     outDir,
     rolldownOptions: {
       input: "src/site.ts",
+      preserveEntrySignatures: "strict",
       output: { assetFileNames: "[name][extname]" },
     },
   },
@@ -27,7 +28,7 @@ export default defineConfig(({ command }) => ({
         ssg: { siteName: SITE_TITLE, siteUrl: siteUrl.href, transformConcurrency: 6 },
         siteMaps: { robots: false, llms: false },
       },
-      dev: { routeDependencies: ["src/content/**/*.{md,mdx,markdown}"] },
+      dev: { routeDependencies: ["src/site/*.vue", "src/content/**/*.{md,mdx,markdown}"] },
       build: { transformHtml: false },
     }),
     staticAssets(outDir, command === "build"),
